@@ -93,7 +93,7 @@ session_nc_finance_data |>
 ### Sentence 2
 
 - **Sentence text**: Add in donations to the two main political parties and to a handful of other large fundraising vehicles for state legislative races, and the in-session giving topped \$3.4 million. Gov. Roy Cooper's main campaign account brought in another \$407,000 during session.
-- **Analysis summary**: We simply took the total amount of donations for the in-session finance data that we had created earlier, and found the \$3.4 million. The second statement was much harder to prove, and required us to find another dataset, specifically for Gov. Roy Cooper's campaign. However, once we found that data and loaded it in, we confirmed that he had received $407,000 during the session.
+- **Analysis summary**: We simply took the total amount of donations for the in-session finance data that we had created earlier, and found the \$3.4 million. The second statement was much harder to prove, and required us to find another dataset, specifically for Gov. Roy Cooper's campaign. However, once we found that data and loaded it in, we confirmed that he had received \$407,000 during the session.
 
 ```{r}
 # Put code to reverse engineer sentence here
@@ -122,7 +122,7 @@ session_cooper_finance_data |>
 
 ### Sentence 3
 
-- **Sentence text**: Despite loopholes, it's clear the partial session ban depresses fundraising. Giving peaks right before session, then falls off a cliff. 
+- **Sentence text**: Despite loopholes, it's clear the partial session ban depresses fundraising. Giving peaks right before session, then falls off a cliff.
 - **Analysis summary**: The graph we made highlights how fundraising drops off right before the weeks of the session begins in May. This confirms the findings from the story.
 
 ```{r}
@@ -159,7 +159,7 @@ nc_finance_data_by_date |>
 
 ### Sentence 4
 
-- **Sentence text**: This year's legislative session also saw significant donations from hog farmers and beer distributors, both industries with important legislation before the General Assembly. Senate President Pro Tem Phil Berger's campaign alone raised nearly \$222,000 during session. Twenty-three people gave him the maximum allowed: $5,200.
+- **Sentence text**: This year's legislative session also saw significant donations from hog farmers and beer distributors, both industries with important legislation before the General Assembly. Senate President Pro Tem Phil Berger's campaign alone raised nearly \$222,000 during session. Twenty-three people gave him the maximum allowed: \$5,200.
 - **Analysis summary**: By filtering for Berger within the session finance data, we found the \$222,000 donated to his campaign. We then did an additional filter on amount, looking for people who had donated \$5,200 to Berger's campaign, and we found that 23 people had given that amount. Both of these findings confirm the data in the story.
 
 ```{r}
@@ -186,7 +186,7 @@ session_nc_finance_data |>
 
 ### Sentence 5
 
-- **Sentence text**: A WRAL News analysis of campaign finance filings also turned up $16,000 in donations to legislative campaigns during session from 15 PACs with a lobbyist. Each would appear to be a violation of state fundraising rules, but spokespeople for most of the PACs, or the companies they represent, said there was a simple explanation: The checks were written before session.
+- **Sentence text**: A WRAL News analysis of campaign finance filings also turned up \$16,000 in donations to legislative campaigns during session from 15 PACs with a lobbyist. Each would appear to be a violation of state fundraising rules, but spokespeople for most of the PACs, or the companies they represent, said there was a simple explanation: The checks were written before session.
 - **Analysis summary**: We filtered by "PAC" to find all the PACs who had donated in session, then once we filtered out the non-campaign contributions (and one stray person who's last name was Pace), we were able to determine that 15 PACs had donated. However, we were unable to confirm the second finding. When we summarised to find the total amount donated, we came up with an amount roughly \$3,500 more than what was in the story, and we were unable to figure out why this gap existed, no matter what we tried.
 
 ```{r}
@@ -217,5 +217,3 @@ pac_campaign_session_data |>
 # Display results of code below this codeblock
 
 ```
-
-

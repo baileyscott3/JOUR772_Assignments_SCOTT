@@ -1,0 +1,70 @@
+---
+title: "data_analysis"
+author: "Bailey Scott, Gabriel Ogunjobi, Jazmyn Gray, Kenzie Nguyen"
+date: "2026"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Data Analysis Project
+
+In this project we will be analyzing data from the [Bureau of Transportation Statistics airline on-time data](https://www.transtats.bts.gov/ontime/).
+
+The five questions we've come up with are:
+
+- Among the three Maryland airports, which ones have the most delays/on-times?
+
+  - This is newsworthy because people are traveling, so they're going to want to know what are the best airports in the Maryland-DC area to travel through.
+
+- What airlines have the highest rates for late or delayed flights?
+
+  - This is newsworthy because people are going to want to know what are the [best airlines](https://www.cntraveler.com/galleries/best-airlines-in-us) to book their flights through for an efficient trip.
+
+- Has the number of delays been increasing over the last 20 years? Is there a specific airline that stands out?
+
+  - This is newsworthy because of the [nationwide stoppage](https://www.nytimes.com/live/2026/11/13/us/ground-stop-nationwide-flights-faa) recently, which made it apparent that the FAA technology is aging and aging badly. So, we want to see if the data reflects that.
+
+- What are the top five states with late flights? Are they condensed to a specific region?
+
+  - This is newsworthy because it'd be interesting to know if there are any states that really stand out and if there are any state specific reasons (infrastructure, funding, amount of airports available) for delays.
+
+- What times of the day are the busiest (morning, afternoon, evening or night)?
+
+  - This is newsworthy because people are going to want to know what are the best times to book their flights for an efficient trip.
+
+```{r}
+# Load libraries
+library(tidyverse)
+library(sf)
+library(janitor)
+library(lubridate)
+library(tigris)
+library(tidycensus)
+library(dplyr)
+```
+
+```{r}
+# Loading data
+airline_data <- read_csv("data/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_9/On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2026_9.csv") |> 
+  clean_names() |> 
+  select(year:div1tail_num)
+
+```
+
+## Questions to Answer
+
+In this notebook, we are answering five questions that we came up with while looking at the dataset.
+
+### Question 1
+
+- **The Question**: [questions goes here]
+- **Analysis summary**: [analysis goes here]
+
+```{r}
+# put code here
+
+```
+
