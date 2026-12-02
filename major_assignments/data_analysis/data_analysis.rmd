@@ -48,17 +48,31 @@ library(dplyr)
 
 ```{r}
 # Loading data
-airline_data <- read_csv("data/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_9/On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2026_9.csv") |> 
+airline_data <- read_csv("data/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2026_9/On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2026_9.csv", guess_max = 500000) |> 
   clean_names() |> 
-  select(year:div1tail_num)
+  select(year:div3tail_num)
 
 ```
+
+- **Analysis of the data**: When we loaded in our data, we got a warning that there were unexpected values. We solved this using guess_max because R Studio was assuming that some columns were logical when they simply had a ton of N/As before the actual data started.
+
+  - The dataset includes 93 columns and 570266 rows. We trimmed the rows when we loaded the data because there were a bunch of columns that had no data. Based on this dataset, we should be able to answer all of our questions.
 
 ## Questions to Answer
 
 In this notebook, we are answering five questions that we came up with while looking at the dataset.
 
 ### Question 1
+
+- **The Question**: Among the three Maryland airports, which ones have the most delays/on-times?
+- **Analysis summary**: [analysis goes here]
+
+```{r}
+# put code here
+
+```
+
+### Question 2
 
 - **The Question**: [questions goes here]
 - **Analysis summary**: [analysis goes here]
@@ -68,3 +82,32 @@ In this notebook, we are answering five questions that we came up with while loo
 
 ```
 
+### Question 3
+
+- **The Question**: [questions goes here]
+- **Analysis summary**: [analysis goes here]
+
+```{r}
+# put code here
+
+```
+
+### Question 4
+
+- **The Question**: [questions goes here]
+- **Analysis summary**: [analysis goes here]
+
+```{r}
+# put code here
+
+```
+
+### Question 5
+
+- **The Question**: [questions goes here]
+- **Analysis summary**: [analysis goes here]
+
+```{r}
+# put code here
+
+```
