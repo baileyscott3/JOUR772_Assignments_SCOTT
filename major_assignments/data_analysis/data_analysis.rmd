@@ -52,6 +52,8 @@ airline_data <- read_csv("data/On_Time_Reporting_Carrier_On_Time_Performance_198
   clean_names() |> 
   select(year:div3tail_num)
 
+glimpse(airline_data)
+
 ```
 
 - **Analysis of the data**: When we loaded in our data, we got a warning that there were unexpected values. We solved this using guess_max because R Studio was assuming that some columns were logical when they simply had a ton of N/As before the actual data started.
@@ -70,6 +72,32 @@ In this notebook, we are answering five questions that we came up with while loo
 ```{r}
 # put code here
 
+#adding a column indicating delays/on times
+maryland_airline_data <- airline_data |> 
+  filter(origin %in% c("DCA", "BWI", "IAD")) |> 
+  mutate(
+    delay = case_when(
+      dep_delay_minutes > 0 ~ "DELAYED",
+      arr_delay_minutes > 0 ~ "DELAYED",
+      .default = "ON TIME"
+      )
+    )
+
+maryland_airline_data |> 
+  filter(delay == "DELAYED") |> 
+  group_by(origin, delay) |> 
+  summarise(
+    count = n()
+  ) |> 
+  arrange(desc(count))
+
+maryland_airline_data |> 
+  filter(delay == "ON TIME") |> 
+  group_by(origin, delay) |> 
+  summarise(
+    total = n()
+  ) |> 
+  arrange(desc(total))
 ```
 
 ### Question 2
