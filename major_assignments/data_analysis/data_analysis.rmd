@@ -13,27 +13,14 @@ knitr::opts_chunk$set(echo = TRUE)
 
 In this project we will be analyzing data from the [Bureau of Transportation Statistics airline on-time data](https://www.transtats.bts.gov/ontime/).
 
-The five questions we've come up with are:
+The questions we've come up with are:
 
-- Among the three Maryland airports, which ones have the most delays/on-times?
-
-  - This is newsworthy because people are traveling, so they're going to want to know what are the best airports in the Maryland-DC area to travel through.
+- Among the three DMV airports, which ones have the most delays/on-times?
 
 - What airlines have the highest rates for late or delayed flights?
 
-  - This is newsworthy because people are going to want to know what are the [best airlines](https://www.cntraveler.com/galleries/best-airlines-in-us) to book their flights through for an efficient trip.
-
-- Has the number of delays been increasing over the last 20 years? Is there a specific airline that stands out?
-
-  - This is newsworthy because of the [nationwide stoppage](https://www.nytimes.com/live/2026/11/13/us/ground-stop-nationwide-flights-faa) recently, which made it apparent that the FAA technology is aging and aging badly. So, we want to see if the data reflects that.
-
-- What are the top five states with late flights? Are they condensed to a specific region?
-
-  - This is newsworthy because it'd be interesting to know if there are any states that really stand out and if there are any state specific reasons (infrastructure, funding, amount of airports available) for delays.
-
 - What times of the day are the busiest (morning, afternoon, evening or night)?
 
-  - This is newsworthy because people are going to want to know what are the best times to book their flights for an efficient trip.
 
 ```{r}
 # Load libraries
@@ -66,47 +53,87 @@ In this notebook, we are answering five questions that we came up with while loo
 
 ### Question 1
 
-- **The Question**: Among the three Maryland airports, which ones have the most delays/on-times?
+- **The Question**: Among the three DMV airports, which ones have the most delays/on-times?
 - **Analysis summary**: [analysis goes here]
 
 ```{r}
 # put code here
 
 #adding a column indicating delays/on times
-maryland_airline_data <- airline_data |> 
+dmv_data <- airline_data |> 
   filter(origin %in% c("DCA", "BWI", "IAD")) |> 
   mutate(
     delay = case_when(
-      dep_delay_minutes > 0 ~ "DELAYED",
-      arr_delay_minutes > 0 ~ "DELAYED",
+      dep_delay_minutes > 15 ~ "DELAYED",
+      arr_delay_minutes > 15 ~ "DELAYED",
       .default = "ON TIME"
       )
     )
 
-maryland_airline_data |> 
-  filter(delay == "DELAYED") |> 
-  group_by(origin, delay) |> 
+dmv_total <- dmv_data |> 
+  group_by(origin) |> 
   summarise(
-    count = n()
-  ) |> 
-  arrange(desc(count))
+    total_number = n()
+  )
 
-maryland_airline_data |> 
-  filter(delay == "ON TIME") |> 
-  group_by(origin, delay) |> 
+dmv_delayed <- dmv_data |> 
+  filter(delay == "DELAYED") |> 
+  group_by(origin) |> 
   summarise(
-    total = n()
-  ) |> 
-  arrange(desc(total))
+    delayed = n()
+  )
+
+dmv_ontime <- dmv_data |> 
+  filter(delay == "ON TIME") |> 
+  group_by(origin) |> 
+  summarise(
+    on_time = n()
+  )
+
+dmv_delayed_ontime <- dmv_total |> 
+  left_join(dmv_delayed, by = "origin") |> 
+  left_join(dmv_ontime, by = "origin") |> 
+  mutate(
+    pct_delayed = (delayed / total_number) * 100,
+    pct_ontime = (on_time / total_number) * 100
+  )
+
 ```
 
 ### Question 2
 
-- **The Question**: [questions goes here]
+- **The Question**: What airlines have the highest rates for late or delayed flights?
 - **Analysis summary**: [analysis goes here]
 
 ```{r}
 # put code here
+late_airlines <- airline_data |> 
+  mutate(
+    delay = case_when(
+      dep_delay_minutes >= 15 ~ "DELAYED",
+      arr_delay_minutes >= 15 ~ "DELAYED",
+      .default = "ON TIME"
+    )
+  ) |>
+  filter(delay == "DELAYED") |> 
+  group_by(reporting_airline) |>
+  summarise(
+    delayed = n()
+  )
+  
+  
+total_airlines <- airline_data |> 
+  group_by(reporting_airline) |>
+  summarise(
+    total_number = n()
+  )
+      
+total_delayed_airlines <- late_airlines |> 
+  left_join(total_airlines, by = "reporting_airline") |> 
+  mutate(
+    pct_delayed = (delayed / total_number) * 100
+  ) |> 
+  arrange(desc(pct_delayed))
 
 ```
 
