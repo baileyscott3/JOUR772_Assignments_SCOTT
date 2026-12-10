@@ -139,21 +139,107 @@ total_delayed_airlines <- late_airlines |>
 
 ### Question 3
 
-- **The Question**: [questions goes here]
-- **Analysis summary**: [analysis goes here]
+- **The Question**: What times of the day are the busiest (morning, afternoon, evening or night)?
+- **Analysis summary**: All three airports have the most number of flights in the morning, with each airport having an average of 37% of flights leaving in that time period. Afternoon flights are the 2nd most common, while evening and night flights have the lowest numbers. However, combined, evening and night flights would be the most common at every airport. Regardless, the difference between the percentages of flights leaving at a certain time of day is slight, meaning that, while mornings might technically be the busiest time of day at these three airports, they will still be almost as busy in the afternoon, evening, and night.
 
 ```{r}
 # put code here
+dmv_hours <- dmv_data |> 
+  mutate(
+    dep_hours = substr(dep_time,1,nchar(dep_time)-2),
+    dep_hours = as.numeric(dep_hours),
+    time_of_day = case_when(
+      (dep_hours >= 0 & dep_hours <= 5) ~ "night",
+      (dep_hours >= 6 & dep_hours <= 11) ~ "morning",
+      (dep_hours >= 12 & dep_hours <= 16) ~ "afternoon",
+      (dep_hours >= 17 & dep_hours <= 19) ~ "evening",
+      (dep_hours >= 20 & dep_hours <= 24) ~ "night"
+    )
+  ) 
 
+dmv_hours |> 
+  filter(origin == "DCA") |> 
+  group_by(origin, time_of_day) |> 
+  summarise(
+    count_DCA = n()
+  ) |> 
+  mutate(pct_DCA = count_DCA / sum(count_DCA) *100) |>
+  arrange(desc(pct_DCA))
+
+dmv_hours |> 
+  filter(origin == "BWI") |> 
+  group_by(origin, time_of_day) |> 
+  summarise(
+    count_BWI = n()
+  ) |> 
+  mutate(pct_BWI = count_BWI / sum(count_BWI) *100) |> 
+  arrange(desc(pct_BWI))
+
+dmv_hours |> 
+  filter(origin == "IAD") |> 
+  group_by(origin, time_of_day) |> 
+  summarise(
+    count_IAD = n()
+  ) |> 
+  mutate(pct_IAD = count_IAD / sum(count_IAD) *100) |> 
+  arrange(desc(pct_IAD))
+  
 ```
 
 ### Question 4
 
-- **The Question**: [questions goes here]
+- **The Question**: At the DMV airports (BWI, DCA, IAD), what are the top three airlines with the most flights delayed? 
 - **Analysis summary**: [analysis goes here]
 
 ```{r}
 # put code here
+delays_dmv <- airline_data |> 
+  mutate(
+    delay = case_when(
+      dep_delay_minutes >= 15 ~ "DELAYED",
+      arr_delay_minutes >= 15 ~ "DELAYED",
+      .default = "ON TIME"
+    )
+  ) |> 
+  group_by(reporting_airline, delay, origin) |> 
+  summarise(total = n()) |> 
+  filter(
+    delay == "DELAYED",
+    origin %in% c("DCA", "BWI", "IAD")
+  ) |> 
+  rename(total_delayed = total)
+
+totals_dmv <- airline_data |> 
+  mutate(
+    delay = case_when(
+      dep_delay_minutes >= 15 ~ "DELAYED",
+      arr_delay_minutes >= 15 ~ "DELAYED",
+      .default = "ON TIME"
+    )
+  ) |> 
+  group_by(reporting_airline, delay, origin) |> 
+  summarise(total = n()) |> 
+  filter(
+    origin %in% c("DCA", "BWI", "IAD")
+  ) |> 
+  mutate(total_airlines = sum(total)) |> 
+  select(-total)
+
+dmv_lines <- delays_dmv |> 
+  left_join(totals_dmv, join_by(reporting_airline, delay, origin)) |> 
+  mutate(pct_delayed = (total_delayed/total_airlines)*100)
+
+dmv_lines |> 
+  filter(origin == "IAD") |> 
+  arrange(desc(pct_delayed))
+
+dmv_lines |> 
+  filter(origin == "BWI") |> 
+  arrange(desc(pct_delayed))
+
+dmv_lines |> 
+  filter(origin == "DCA") |> 
+  arrange(desc(pct_delayed))
 
 ```
 
